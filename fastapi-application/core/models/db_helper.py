@@ -44,7 +44,7 @@ class DatabaseHelper:
 
 db_helper = DatabaseHelper(
     db_url=str(settings.db.url),
-    echo=settings.echo,
-    echo_pool=settings.echo_pool,
-    pool_size=settings.pool_size,
+    echo=settings.db.echo,
+    echo_pool=settings.db.echo_pool,
+    pool_size=settings.db.pool_size,
 )

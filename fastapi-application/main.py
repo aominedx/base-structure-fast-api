@@ -12,12 +12,13 @@ from core.settings import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
     yield
     db_helper.dispose()
 
 
 app = FastAPI(lifespan=lifespan)
-app.include_router(api_router, prefix=settings.api_prefix.prefix)
+app.include_router(api_router)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ from fastapi_users.authentication import (
     JWTStrategy,
 )
 
-from api.depedendencies.strategy import get_database_strategy
+from api.dependencies.strategy import get_database_strategy
 from core.authentication.transport import bearer_transport
 
 authentication_backend = AuthenticationBackend(

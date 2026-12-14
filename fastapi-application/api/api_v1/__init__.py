@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from api.api_v1 import users
-from core.settings import settings
+from core.config import settings
 
 router = APIRouter()
 

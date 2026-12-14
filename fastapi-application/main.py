@@ -7,7 +7,7 @@ from api import router as api_router
 import uvicorn
 
 from core.models import db_helper
-from core.settings import settings
+from core.config import settings
 
 
 @asynccontextmanager

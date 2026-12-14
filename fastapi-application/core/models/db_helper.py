@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import (
     AsyncSession,
 )
 
-from core.settings import settings
+from core.config import settings
 
 
 class DatabaseHelper:

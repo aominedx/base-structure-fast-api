@@ -1,4 +1,6 @@
 from fastapi import APIRouter
+from starlette.authentication import requires
+
 from core.config import settings
 from api.api_v1.fastapi_users_router import fastapi_users
 from api.dependencies.authentication.backend import authentication_backend
@@ -11,7 +13,9 @@ router = APIRouter(
 # login
 # logout
 router.include_router(
-    router=fastapi_users.get_auth_router(backend=authentication_backend),
+    router=fastapi_users.get_auth_router(
+        backend=authentication_backend, requires_verification=True
+    ),
 )
 
 # register

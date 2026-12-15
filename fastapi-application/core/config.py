@@ -13,6 +13,7 @@ class ApiV1Prefix(BaseModel):
     prefix: str = "/api_v1"
     # users: str = "/users"
     auth: str = "/auth"
+    users: str = "/users"
 
 
 class ApiPrefix(BaseModel):

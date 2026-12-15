@@ -2,11 +2,10 @@ from typing import TYPE_CHECKING, Annotated
 
 from fastapi import Depends
 from fastapi_users.authentication.strategy.db import (
-    AccessTokenDatabase,
     DatabaseStrategy,
 )
 
-from api.dependencies.access_tokens import get_access_tokens_db
+from api.dependencies.authentication.access_tokens import get_access_tokens_db
 from core.config import settings
 
 if TYPE_CHECKING:

@@ -2,7 +2,6 @@ from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase, declared_attr
 from core.config import settings
 from utils import camel_case_to_snake_case
-from .mixins.int_id_pk import IntIdPkMixin
 
 
 class Base(DeclarativeBase):

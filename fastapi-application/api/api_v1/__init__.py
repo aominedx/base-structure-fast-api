@@ -1,12 +1,17 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from fastapi.security import HTTPBearer
 
 from api.api_v1 import users
+from core.config import settings
 
 from .auth import router as auth_router
 from .users import router as users_router
 
-router = APIRouter()
+http_bearer = HTTPBearer(auto_error=False)
 
-# router.include_router(users.router)
+router = APIRouter(
+    dependencies=[Depends(http_bearer)],
+)
+
 router.include_router(auth_router)
 router.include_router(users_router)

@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Sequence
 
 from core.models import User
-from schamas.user import UserCreate
+from schemas.user import UserCreate
 
 
 async def get_all_users(session: AsyncSession) -> Sequence[User]:

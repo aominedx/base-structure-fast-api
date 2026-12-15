@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud import users as users_crud
-from core.schamas.user import UserRead, UserCreate
+from core.schemas.user import UserRead, UserCreate
 from models import db_helper
 
 router = APIRouter(

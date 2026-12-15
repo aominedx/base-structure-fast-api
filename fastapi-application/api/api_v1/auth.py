@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from core.config import settings
 from api.api_v1.fastapi_users_router import fastapi_users
 from api.dependencies.authentication.backend import authentication_backend
-from schemas.user import UserRead, UserUpdate
+from schemas.user import UserRead, UserCreate
 
 router = APIRouter(
     prefix=settings.api_prefix.v1.auth,
@@ -16,5 +16,5 @@ router.include_router(
 
 # register
 router.include_router(
-    router=fastapi_users.get_register_router(UserRead, UserUpdate),
+    router=fastapi_users.get_register_router(UserRead, UserCreate),
 )

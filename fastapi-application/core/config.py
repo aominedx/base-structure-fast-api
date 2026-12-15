@@ -11,7 +11,8 @@ class RunConfig(BaseModel):
 
 class ApiV1Prefix(BaseModel):
     prefix: str = "/api_v1"
-    users: str = "/users"
+    # users: str = "/users"
+    auth: str = "/auth"
 
 
 class ApiPrefix(BaseModel):

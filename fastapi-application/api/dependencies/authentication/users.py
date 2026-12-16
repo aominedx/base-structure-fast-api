@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 async def get_users_db(
     session: Annotated[
-        AsyncSession,
+        "AsyncSession",
         Depends(db_helper.session_getter),
     ],
 ):

@@ -7,6 +7,7 @@ from core.custom_types.user_id import UserIdType
 from core.models import User
 
 from core.config import settings
+from utils.webhooks.user import send_new_user_notification
 
 log = logging.getLogger(__name__)
 
@@ -24,6 +25,7 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, UserIdType]):
         request: Optional["Request"] = None,
     ):
         log.warning("User %r has registred.", user.id)
+        await send_new_user_notification(user)
 
     async def on_after_request_verify(
         self,
